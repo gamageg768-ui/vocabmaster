@@ -1,0 +1,41 @@
+{
+  "name": "VocabMaster Pro - 730+ English Words",
+  "short_name": "VocabMaster",
+  "description": "Master 730+ advanced English vocabulary words with daily practice, flashcards, and star ratings",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#0ea5e9",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "categories": ["education", "productivity", "reference"],
+  "shortcuts": [
+    {
+      "name": "Daily 10 Words",
+      "short_name": "Daily",
+      "description": "Practice today's 10 words",
+      "url": "/?view=daily",
+      "icons": [{ "src": "icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Flashcards",
+      "short_name": "Cards",
+      "description": "Study with flashcards",
+      "url": "/?view=flashcard",
+      "icons": [{ "src": "icon-192.png", "sizes": "192x192" }]
+    }
+  ]
+}

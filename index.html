@@ -1,0 +1,1006 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Master 730+ English Vocabulary Words">
+    <meta name="theme-color" content="#f5f8ff">
+    <title>VocabMaster - 730+ Words</title>
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" href="icon-192.png">
+    <link rel="apple-touch-icon" href="icon-512.png">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #007AFF;
+            --primary-light: #5AC8FA;
+            --secondary: #34C759;
+            --secondary-light: #63E6A0;
+            --star-color: #007AFF;
+            --star-light: #5AC8FA;
+            --bg: #f5f8ff;
+            --card-bg: rgba(255, 255, 255, 0.85);
+            --card-hover: rgba(255, 255, 255, 0.95);
+            --text: #1d1d1f;
+            --text-light: #86868b;
+            --border: rgba(0, 0, 0, 0.04);
+            --shadow-sm: 0 2px 16px rgba(0, 0, 0, 0.06);
+            --shadow-md: 0 8px 32px rgba(0, 0, 0, 0.08);
+            --shadow-lg: 0 16px 48px rgba(0, 0, 0, 0.12);
+            --glass-bg: rgba(255, 255, 255, 0.7);
+            --ease: cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #f5f8ff 0%, #e8f4ff 50%, #f0f9ff 100%);
+            color: var(--text);
+            min-height: 100vh;
+            font-size: 16px;
+            line-height: 1.5;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        .install-banner {
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            color: white;
+            padding: 14px 24px;
+            text-align: center;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            gap: 16px;
+            flex-wrap: wrap;
+            font-size: 15px;
+            font-weight: 500;
+            letter-spacing: -0.2px;
+        }
+
+        .install-banner.show {
+            display: flex;
+        }
+
+        .install-banner button {
+            background: white;
+            color: var(--primary);
+            border: none;
+            padding: 10px 24px;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.4s var(--ease);
+            letter-spacing: -0.2px;
+        }
+
+        .install-banner button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 32px 24px;
+        }
+
+        header {
+            background: var(--card-bg);
+            backdrop-filter: blur(40px) saturate(180%);
+            -webkit-backdrop-filter: blur(40px) saturate(180%);
+            padding: 48px 40px;
+            border-radius: 28px;
+            box-shadow: var(--shadow-md);
+            text-align: center;
+            margin-bottom: 32px;
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            transition: all 0.6s var(--ease);
+        }
+
+        header:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        h1 {
+            font-size: clamp(2.2em, 5vw, 3em);
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--primary), var(--primary-light), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 12px;
+            letter-spacing: -1.5px;
+        }
+
+        .subtitle {
+            color: var(--text-light);
+            font-size: clamp(1em, 2vw, 1.2em);
+            font-weight: 500;
+            letter-spacing: -0.3px;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+            gap: 16px;
+            margin-bottom: 32px;
+        }
+
+        .stat-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(40px) saturate(180%);
+            -webkit-backdrop-filter: blur(40px) saturate(180%);
+            padding: 24px;
+            border-radius: 24px;
+            text-align: center;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            transition: all 0.5s var(--ease);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, var(--primary-light), var(--secondary-light));
+            opacity: 0;
+            transition: opacity 0.5s var(--ease);
+            z-index: 0;
+        }
+
+        .stat-card:hover::before {
+            opacity: 0.08;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-6px) scale(1.02);
+            box-shadow: var(--shadow-md);
+        }
+
+        .stat-number {
+            font-size: 2.5em;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            position: relative;
+            z-index: 1;
+            letter-spacing: -1px;
+        }
+
+        .stat-label {
+            color: var(--text-light);
+            margin-top: 6px;
+            font-size: 0.9em;
+            font-weight: 500;
+            position: relative;
+            z-index: 1;
+            letter-spacing: -0.2px;
+        }
+
+        .tabs {
+            display: flex;
+            gap: 8px;
+            padding: 6px;
+            margin-bottom: 28px;
+            background: var(--card-bg);
+            backdrop-filter: blur(40px) saturate(180%);
+            -webkit-backdrop-filter: blur(40px) saturate(180%);
+            border-radius: 24px;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            overflow-x: auto;
+            scrollbar-width: none;
+        }
+
+        .tabs::-webkit-scrollbar {
+            display: none;
+        }
+
+        .tab-btn {
+            background: transparent;
+            border: none;
+            color: var(--text);
+            padding: 12px 24px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 15px;
+            transition: all 0.4s var(--ease);
+            flex: 1;
+            min-width: 120px;
+            letter-spacing: -0.3px;
+            position: relative;
+            white-space: nowrap;
+        }
+
+        .tab-btn:hover:not(.active) {
+            background: rgba(0, 122, 255, 0.08);
+            transform: scale(1.02);
+        }
+
+        .tab-btn.active {
+            background: white;
+            color: var(--primary);
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+            transform: scale(1.0);
+        }
+
+        .view {
+            display: none;
+        }
+
+        .view.active {
+            display: block;
+            animation: fadeInUp 0.6s var(--ease);
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .category-tabs {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 24px;
+            flex-wrap: wrap;
+        }
+
+        .category-btn {
+            background: var(--card-bg);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(0, 122, 255, 0.15);
+            color: var(--text);
+            padding: 12px 24px;
+            border-radius: 24px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 14px;
+            transition: all 0.4s var(--ease);
+            letter-spacing: -0.2px;
+        }
+
+        .category-btn:hover {
+            transform: translateY(-2px) scale(1.05);
+            box-shadow: var(--shadow-sm);
+            border-color: var(--primary);
+        }
+
+        .category-btn.active {
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            color: white;
+            border-color: transparent;
+            box-shadow: 0 4px 20px rgba(0, 122, 255, 0.3);
+        }
+
+        .search-box {
+            position: relative;
+            margin-bottom: 24px;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 18px 56px 18px 24px;
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            font-size: 16px;
+            background: var(--card-bg);
+            backdrop-filter: blur(40px) saturate(180%);
+            -webkit-backdrop-filter: blur(40px) saturate(180%);
+            transition: all 0.4s var(--ease);
+            font-weight: 500;
+            letter-spacing: -0.2px;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .search-box input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 4px rgba(0, 122, 255, 0.1), var(--shadow-md);
+            transform: translateY(-2px);
+        }
+
+        .search-icon {
+            position: absolute;
+            right: 22px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 1.4em;
+            color: var(--text-light);
+            pointer-events: none;
+        }
+
+        .word-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 20px;
+        }
+
+        .word-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(40px) saturate(180%);
+            -webkit-backdrop-filter: blur(40px) saturate(180%);
+            padding: 24px;
+            border-radius: 24px;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            transition: all 0.5s var(--ease);
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .word-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(0, 122, 255, 0.05), rgba(52, 199, 89, 0.05));
+            opacity: 0;
+            transition: opacity 0.5s var(--ease);
+        }
+
+        .word-card:hover::before {
+            opacity: 1;
+        }
+
+        .word-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: var(--shadow-lg);
+            border-color: rgba(0, 122, 255, 0.2);
+        }
+
+        .word-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 14px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .word-title {
+            font-size: 1.6em;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            flex: 1;
+            letter-spacing: -0.8px;
+        }
+
+        .word-checkbox {
+            width: 26px;
+            height: 26px;
+            border: 2.5px solid var(--primary);
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.4s var(--ease);
+            flex-shrink: 0;
+            background: white;
+        }
+
+        .word-checkbox:hover {
+            transform: scale(1.15);
+            box-shadow: 0 4px 12px rgba(0, 122, 255, 0.3);
+        }
+
+        .word-checkbox.checked {
+            background: linear-gradient(135deg, var(--secondary), var(--secondary-light));
+            border-color: var(--secondary);
+            transform: scale(1.1);
+        }
+
+        .word-checkbox.checked::after {
+            content: "✓";
+            color: white;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        .word-category {
+            display: inline-block;
+            background: linear-gradient(135deg, rgba(0, 122, 255, 0.1), rgba(90, 200, 250, 0.1));
+            color: var(--primary);
+            padding: 6px 16px;
+            border-radius: 18px;
+            font-size: 0.8em;
+            font-weight: 700;
+            margin-bottom: 12px;
+            border: 1px solid rgba(0, 122, 255, 0.15);
+            letter-spacing: -0.1px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .word-meaning {
+            color: var(--text);
+            line-height: 1.7;
+            margin-bottom: 16px;
+            font-weight: 450;
+            letter-spacing: -0.2px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .star-rating {
+            display: flex;
+            gap: 6px;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .star {
+            font-size: 1.4em;
+            cursor: pointer;
+            transition: all 0.3s var(--ease);
+            color: rgba(0, 122, 255, 0.2);
+            filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.1));
+        }
+
+        .star.filled {
+            background: linear-gradient(135deg, var(--star-color), var(--star-light));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            filter: drop-shadow(0 2px 8px rgba(0, 122, 255, 0.4));
+        }
+
+        .star:hover {
+            transform: scale(1.25) rotate(-12deg);
+        }
+
+        .star:active {
+            transform: scale(1.1);
+        }
+
+        .flashcard-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 28px;
+        }
+
+        .flashcard {
+            width: 100%;
+            max-width: 680px;
+            height: 480px;
+            perspective: 2000px;
+            cursor: pointer;
+        }
+
+        .flashcard-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.8s var(--ease);
+            transform-style: preserve-3d;
+        }
+
+        .flashcard.flipped .flashcard-inner {
+            transform: rotateY(180deg);
+        }
+
+        .flashcard-front, .flashcard-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            border-radius: 28px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 48px;
+            background: var(--card-bg);
+            backdrop-filter: blur(40px) saturate(180%);
+            -webkit-backdrop-filter: blur(40px) saturate(180%);
+            box-shadow: var(--shadow-lg);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+        }
+
+        .flashcard-back {
+            transform: rotateY(180deg);
+        }
+
+        .flashcard-category {
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            color: white;
+            padding: 10px 24px;
+            border-radius: 20px;
+            font-size: 0.95em;
+            font-weight: 700;
+            margin-bottom: 24px;
+            letter-spacing: -0.2px;
+            box-shadow: 0 4px 16px rgba(0, 122, 255, 0.3);
+        }
+
+        .flashcard-word {
+            font-size: clamp(2.2em, 5vw, 3.5em);
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-align: center;
+            letter-spacing: -2px;
+        }
+
+        .flashcard-meaning {
+            font-size: clamp(1.1em, 2vw, 1.4em);
+            line-height: 1.8;
+            color: var(--text);
+            text-align: center;
+            font-weight: 500;
+            letter-spacing: -0.3px;
+        }
+
+        .flashcard-controls {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .btn {
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            color: white;
+            border: none;
+            padding: 16px 32px;
+            border-radius: 28px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.4s var(--ease);
+            box-shadow: 0 4px 20px rgba(0, 122, 255, 0.3);
+            letter-spacing: -0.3px;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 8px 28px rgba(0, 122, 255, 0.4);
+        }
+
+        .btn:active {
+            transform: translateY(-1px) scale(1.02);
+        }
+
+        .btn-secondary {
+            background: linear-gradient(135deg, var(--secondary), var(--secondary-light));
+            box-shadow: 0 4px 20px rgba(52, 199, 89, 0.3);
+        }
+
+        .btn-secondary:hover {
+            box-shadow: 0 8px 28px rgba(52, 199, 89, 0.4);
+        }
+
+        .daily-section,
+        .revision-section {
+            background: var(--card-bg);
+            backdrop-filter: blur(40px) saturate(180%);
+            -webkit-backdrop-filter: blur(40px) saturate(180%);
+            padding: 36px;
+            border-radius: 28px;
+            box-shadow: var(--shadow-md);
+            margin-bottom: 24px;
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            transition: all 0.5s var(--ease);
+        }
+
+        .daily-section:hover,
+        .revision-section:hover {
+            box-shadow: var(--shadow-lg);
+        }
+
+        .daily-header,
+        .revision-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 28px;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .daily-title,
+        .revision-title {
+            font-size: 2em;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: -1px;
+        }
+
+        .daily-date {
+            color: var(--text-light);
+            font-weight: 600;
+            font-size: 15px;
+            letter-spacing: -0.2px;
+        }
+
+        .filter-stars {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .filter-star-btn {
+            background: var(--card-bg);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1.5px solid rgba(0, 122, 255, 0.15);
+            padding: 10px 20px;
+            border-radius: 24px;
+            cursor: pointer;
+            transition: all 0.4s var(--ease);
+            font-weight: 600;
+            font-size: 14px;
+            color: var(--text);
+            letter-spacing: -0.2px;
+        }
+
+        .filter-star-btn:hover {
+            transform: translateY(-2px) scale(1.05);
+            box-shadow: var(--shadow-sm);
+            border-color: var(--primary);
+        }
+
+        .filter-star-btn.active {
+            background: linear-gradient(135deg, var(--star-color), var(--star-light));
+            color: white;
+            border-color: transparent;
+            box-shadow: 0 4px 20px rgba(0, 122, 255, 0.3);
+        }
+
+        .progress-section {
+            background: linear-gradient(135deg, rgba(0, 122, 255, 0.08), rgba(52, 199, 89, 0.08));
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            padding: 28px;
+            border-radius: 24px;
+            margin-top: 24px;
+            border: 1px solid rgba(0, 122, 255, 0.1);
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 14px;
+            background: rgba(0, 122, 255, 0.15);
+            border-radius: 20px;
+            overflow: hidden;
+            margin-top: 12px;
+            box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.06);
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary), var(--primary-light), var(--secondary));
+            border-radius: 20px;
+            transition: width 0.8s var(--ease);
+            box-shadow: 0 2px 8px rgba(0, 122, 255, 0.4);
+        }
+
+        .floating-btn {
+            position: fixed;
+            bottom: 32px;
+            right: 32px;
+            width: 64px;
+            height: 64px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--secondary), var(--secondary-light));
+            color: white;
+            border: none;
+            font-size: 1.6em;
+            cursor: pointer;
+            box-shadow: 0 8px 32px rgba(52, 199, 89, 0.4);
+            transition: all 0.4s var(--ease);
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .floating-btn:hover {
+            transform: scale(1.15) rotate(90deg);
+            box-shadow: 0 12px 40px rgba(52, 199, 89, 0.5);
+        }
+
+        .floating-btn:active {
+            transform: scale(1.05) rotate(90deg);
+        }
+
+        .toast {
+            position: fixed;
+            top: -100px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--card-bg);
+            backdrop-filter: blur(40px) saturate(180%);
+            -webkit-backdrop-filter: blur(40px) saturate(180%);
+            color: var(--text);
+            padding: 18px 32px;
+            border-radius: 24px;
+            box-shadow: var(--shadow-lg);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            z-index: 1000;
+            transition: top 0.5s var(--ease);
+            font-weight: 600;
+            font-size: 15px;
+            letter-spacing: -0.2px;
+        }
+
+        .toast.show {
+            top: 24px;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 80px 24px;
+            color: var(--text-light);
+        }
+
+        .empty-state-icon {
+            font-size: 5em;
+            margin-bottom: 24px;
+            filter: grayscale(0.3);
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 24px 16px;
+            }
+
+            header {
+                padding: 36px 28px;
+                border-radius: 24px;
+            }
+
+            h1 {
+                font-size: 2em;
+            }
+
+            .word-grid {
+                grid-template-columns: 1fr;
+                gap: 16px;
+            }
+
+            .flashcard {
+                max-width: 100%;
+                height: 400px;
+            }
+
+            .flashcard-word {
+                font-size: 2em;
+            }
+
+            .flashcard-meaning {
+                font-size: 1.1em;
+            }
+
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 12px;
+            }
+
+            .tabs {
+                gap: 6px;
+            }
+
+            .tab-btn {
+                min-width: 100px;
+                padding: 10px 18px;
+                font-size: 14px;
+            }
+
+            .floating-btn {
+                width: 56px;
+                height: 56px;
+                bottom: 24px;
+                right: 24px;
+            }
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0px);
+            }
+            50% {
+                transform: translateY(-8px);
+            }
+        }
+
+        .stat-card:nth-child(1) {
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .stat-card:nth-child(2) {
+            animation: float 6s ease-in-out 0.5s infinite;
+        }
+
+        .stat-card:nth-child(3) {
+            animation: float 6s ease-in-out 1s infinite;
+        }
+
+        .stat-card:nth-child(4) {
+            animation: float 6s ease-in-out 1.5s infinite;
+        }
+
+        .stat-card:nth-child(5) {
+            animation: float 6s ease-in-out 2s infinite;
+        }
+    </style>
+</head>
+<body>
+    <div class="install-banner" id="installBanner">
+        <span>📱 Install VocabMaster for offline access</span>
+        <button id="installBtn">Install Now</button>
+        <button id="dismissBtn" style="background: transparent; color: white; border: 2px solid rgba(255,255,255,0.5);">✕</button>
+    </div>
+
+    <div class="toast" id="toast">Message</div>
+
+    <div class="container">
+        <header>
+            <h1>📚 VocabMaster</h1>
+            <p class="subtitle">Master 730+ Advanced English Vocabulary Words</p>
+        </header>
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-number" id="totalWords">730</div>
+                <div class="stat-label">Total Words</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="completedWords">0</div>
+                <div class="stat-label">Completed ✓</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="todayProgress">0/10</div>
+                <div class="stat-label">Today's Words</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="avgRating">0.0</div>
+                <div class="stat-label">Avg Rating ⭐</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="categoriesCount">4</div>
+                <div class="stat-label">Categories</div>
+            </div>
+        </div>
+
+        <div class="tabs">
+            <button class="tab-btn active" data-view="daily">📅 Daily 10</button>
+            <button class="tab-btn" data-view="all">📖 All Words</button>
+            <button class="tab-btn" data-view="flashcard">🃏 Flashcards</button>
+            <button class="tab-btn" data-view="revision">⭐ Revision</button>
+        </div>
+
+        <div id="dailyView" class="view active">
+            <div class="daily-section">
+                <div class="daily-header">
+                    <h2 class="daily-title">Today's 10 Words</h2>
+                    <span class="daily-date" id="todayDate"></span>
+                </div>
+                <div class="word-grid" id="dailyGrid"></div>
+                <div class="progress-section">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+                        <strong style="color: var(--text); font-weight: 700; letter-spacing: -0.3px;">Daily Progress</strong>
+                        <span id="dailyPercent" style="color: var(--primary); font-weight: 700; letter-spacing: -0.2px;">0%</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="dailyProgressBar" style="width: 0%"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="allView" class="view">
+            <div class="search-box">
+                <input type="text" id="searchAll" placeholder="Search words or meanings...">
+                <span class="search-icon">🔍</span>
+            </div>
+
+            <div class="category-tabs" id="categoryTabs"></div>
+
+            <div class="progress-section">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+                    <strong style="color: var(--text); font-weight: 700; letter-spacing: -0.3px;">Overall Progress</strong>
+                    <span id="progressPercent" style="color: var(--primary); font-weight: 700; letter-spacing: -0.2px;">0%</span>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill" style="width: 0%"></div>
+                </div>
+            </div>
+
+            <div style="margin-top: 28px;">
+                <div class="word-grid" id="wordGrid"></div>
+            </div>
+        </div>
+
+        <div id="flashcardView" class="view">
+            <div class="search-box">
+                <input type="text" id="searchFlashcard" placeholder="Search for flashcard practice...">
+                <span class="search-icon">🔍</span>
+            </div>
+
+            <div class="category-tabs" id="flashcardCategoryTabs"></div>
+
+            <div class="flashcard-container">
+                <div class="flashcard" id="flashcard">
+                    <div class="flashcard-inner">
+                        <div class="flashcard-front">
+                            <div class="flashcard-category" id="flashcardCategoryFront">Category</div>
+                            <div class="flashcard-word" id="flashcardWord">Click to Start</div>
+                        </div>
+                        <div class="flashcard-back">
+                            <div class="flashcard-category" id="flashcardCategoryBack">Category</div>
+                            <div class="flashcard-meaning" id="flashcardMeaning">Select words to practice</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flashcard-controls">
+                    <button class="btn" id="prevCard">← Previous</button>
+                    <button class="btn btn-secondary" id="shuffleCards">🔀 Shuffle</button>
+                    <button class="btn" id="nextCard">Next →</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="revisionView" class="view">
+            <div class="revision-section">
+                <div class="revision-header">
+                    <h2 class="revision-title">⭐ Revision Center</h2>
+                    <div class="filter-stars">
+                        <span style="color: var(--text-light); font-weight: 600; font-size: 14px; margin-right: 12px; letter-spacing: -0.2px;">Filter by Rating:</span>
+                        <button class="filter-star-btn active" data-filter="all">All Words</button>
+                        <button class="filter-star-btn" data-filter="5">⭐⭐⭐⭐⭐</button>
+                        <button class="filter-star-btn" data-filter="4">⭐⭐⭐⭐</button>
+                        <button class="filter-star-btn" data-filter="3">⭐⭐⭐</button>
+                        <button class="filter-star-btn" data-filter="2">⭐⭐</button>
+                        <button class="filter-star-btn" data-filter="1">⭐</button>
+                        <button class="filter-star-btn" data-filter="0">Not Rated</button>
+                    </div>
+                </div>
+                <div class="word-grid" id="revisionGrid"></div>
+            </div>
+        </div>
+    </div>
+
+    <button class="floating-btn" id="randomWord" title="Random Word">🎲</button>
+
+    <script src="data.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
